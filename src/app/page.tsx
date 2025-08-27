@@ -1,14 +1,51 @@
 'use client';
 import GenerateForm from '@/components/generate-form';
 import ComponentForgeAiIcon from '@/components/lovable-icon';
-import { communityComponents } from '@/lib/mock-data';
 import ComponentCard from '@/components/component-card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import FeaturesGrid from '@/components/features-grid';
+import { useEffect, useState } from 'react';
+import type { Component } from '@/lib/mock-data';
+import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
+  const [components, setComponents] = useState<Component[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchComponents = async () => {
+      try {
+          const componentsCollection = collection(db, 'components');
+          const q = query(componentsCollection, orderBy('createdAt', 'desc'), limit(3));
+          const querySnapshot = await getDocs(q);
+          const componentsData = querySnapshot.docs.map(doc => ({
+              id: doc.id,
+              ...doc.data(),
+              name: doc.data().prompt, 
+              creatorName: doc.data().creatorName,
+              creatorAvatar: doc.data().creatorAvatar,
+              previewUrl: doc.data().previewUrl || `https://picsum.photos/seed/${doc.id}/600/400`,
+              likes: doc.data().likes || 0,
+              remixes: doc.data().remixes || 0,
+              tags: doc.data().tags || [],
+              dataAiHint: doc.data().prompt.split(' ').slice(0,2).join(' ') || 'UI component'
+          })) as Component[];
+          setComponents(componentsData);
+      } catch (error) {
+          console.error("Error fetching components:", error);
+      } finally {
+          setIsLoading(false);
+      }
+  };
+
+  fetchComponents();
+  }, []);
+
+
   return (
     <div className="w-full">
       <div className="relative flex flex-col items-center justify-center min-h-[calc(100vh-128px)] text-center px-4 pt-16 grainy-gradient">
@@ -38,11 +75,25 @@ export default function Home() {
           </div>
 
           <div className="mt-20 max-w-lg sm:mx-auto md:max-w-none">
-            <div className="grid grid-cols-1 gap-y-16 md:grid-cols-2 lg:grid-cols-3 md:gap-x-12 md:gap-y-16">
-              {communityComponents.slice(0, 3).map((component) => (
-                <ComponentCard key={component.id} component={component} />
-              ))}
-            </div>
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {Array.from({ length: 3 }).map((_, i) => (
+                    <div key={i} className="flex flex-col space-y-3">
+                        <Skeleton className="h-[225px] w-full rounded-xl" />
+                        <div className="space-y-2">
+                            <Skeleton className="h-4 w-[250px]" />
+                            <Skeleton className="h-4 w-[200px]" />
+                        </div>
+                    </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-y-16 md:grid-cols-2 lg:grid-cols-3 md:gap-x-12 md:gap-y-16">
+                {components.map((component) => (
+                  <ComponentCard key={component.id} component={component} />
+                ))}
+              </div>
+            )}
           </div>
           <div className="mt-16 text-center">
               <Button asChild size="lg">

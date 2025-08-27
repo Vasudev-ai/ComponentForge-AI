@@ -14,7 +14,7 @@ interface ComponentCardProps {
 export default function ComponentCard({ component }: ComponentCardProps) {
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
-      <Link href={`/c/${component.id}`} className="block">
+      <Link href={`/c/${component.id}`} className="block group">
         <div className="aspect-video overflow-hidden">
           <Image
             src={component.previewUrl}
@@ -30,10 +30,10 @@ export default function ComponentCard({ component }: ComponentCardProps) {
         <CardTitle className="truncate font-headline text-xl">{component.name}</CardTitle>
         <div className="flex items-center gap-2 pt-2">
           <Avatar className="h-6 w-6">
-            <AvatarImage src={component.avatar} alt={component.creator} />
-            <AvatarFallback>{component.creator.charAt(0)}</AvatarFallback>
+            <AvatarImage src={component.creatorAvatar} alt={component.creatorName} />
+            <AvatarFallback>{component.creatorName?.charAt(0)}</AvatarFallback>
           </Avatar>
-          <span className="text-sm text-muted-foreground">by {component.creator}</span>
+          <span className="text-sm text-muted-foreground">by {component.creatorName}</span>
         </div>
       </CardHeader>
       <CardContent className="flex-grow">
