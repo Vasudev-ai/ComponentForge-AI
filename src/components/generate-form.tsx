@@ -65,16 +65,28 @@ export default function GenerateForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <Textarea
-        placeholder="e.g., a responsive login form with social media buttons"
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value)}
-        className="min-h-[100px] text-base bg-background/50"
-        required
-      />
+      <div className="relative">
+        <Textarea
+          placeholder="e.g., a responsive login form with social media buttons"
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+          className="min-h-[120px] text-base bg-background/50 pr-40"
+          required
+        />
+        <Button 
+          type="submit" 
+          className="absolute bottom-4 right-4 group transition-all duration-300 ease-in-out hover:w-40" 
+          disabled={isLoading}
+        >
+          <Sparkles className="mr-0 h-5 w-5 transition-all duration-300 ease-in-out group-hover:mr-2" />
+          <span className="hidden group-hover:inline">
+            {isLoading ? 'Generating...' : 'Generate'}
+          </span>
+        </Button>
+      </div>
       <div className="flex flex-col sm:flex-row gap-4">
         <Select value={techStack} onValueChange={setTechStack}>
-          <SelectTrigger className="w-full sm:w-[180px]">
+          <SelectTrigger className="w-full sm:w-[180px] bg-background/50">
             <SelectValue placeholder="Tech Stack" />
           </SelectTrigger>
           <SelectContent>
@@ -82,10 +94,6 @@ export default function GenerateForm() {
             <SelectItem value="React/JSX" disabled>React/JSX (Coming Soon)</SelectItem>
           </SelectContent>
         </Select>
-        <Button type="submit" className="w-full" disabled={isLoading}>
-          <Sparkles className="mr-2 h-4 w-4" />
-          {isLoading ? 'Generating...' : 'Generate Component'}
-        </Button>
       </div>
     </form>
   );
