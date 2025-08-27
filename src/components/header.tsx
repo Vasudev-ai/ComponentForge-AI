@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Gift, Bell, PlusCircle } from 'lucide-react';
+import { Bell, PlusCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import {
@@ -26,8 +26,8 @@ export default function Header() {
 
 
     return (
-        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/20 backdrop-blur-lg">
-            <div className="container flex h-16 items-center">
+        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-4 z-50 w-full">
+            <div className="container flex h-16 items-center border border-white/10 bg-black/20 backdrop-blur-lg rounded-[30px]">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                     <ComponentForgeAiIcon />
                     <span className="font-bold text-lg text-foreground">ComponentForge AI</span>
