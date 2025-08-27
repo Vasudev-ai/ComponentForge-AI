@@ -18,6 +18,7 @@ interface ComponentData {
 }
 
 export default function WorkspacePage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { toast } = useToast();
   const [componentData, setComponentData] = useState<ComponentData | null>(null);
   const [code, setCode] = useState('');
@@ -26,7 +27,7 @@ export default function WorkspacePage({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     try {
-      const dataString = localStorage.getItem(params.id);
+      const dataString = localStorage.getItem(id);
       if (dataString) {
         const data = JSON.parse(dataString) as ComponentData;
         setComponentData(data);
@@ -41,12 +42,12 @@ export default function WorkspacePage({ params }: { params: { id: string } }) {
     } finally {
       setIsLoading(false);
     }
-  }, [params.id, toast]);
+  }, [id, toast]);
 
   const updateStateAndStorage = (updates: Partial<ComponentData>) => {
     const newData = { ...componentData, ...updates } as ComponentData;
     setComponentData(newData);
-    localStorage.setItem(params.id, JSON.stringify(newData));
+    localStorage.setItem(id, JSON.stringify(newData));
   };
   
   const handleCodeUpdate = (newCode: string) => {
