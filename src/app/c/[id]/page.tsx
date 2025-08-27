@@ -17,7 +17,8 @@ interface ComponentData {
   messages: Message[];
 }
 
-export default function WorkspacePage({ params: { id } }: { params: { id: string } }) {
+export default function WorkspacePage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { toast } = useToast();
   const [componentData, setComponentData] = useState<ComponentData | null>(null);
   const [code, setCode] = useState('');
