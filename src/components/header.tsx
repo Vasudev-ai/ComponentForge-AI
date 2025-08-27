@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import LovableIcon from './lovable-icon';
+import ComponentForgeAiIcon from './lovable-icon';
 
 export default function Header() {
     const { user, loading } = useAuth();
@@ -26,10 +26,10 @@ export default function Header() {
 
 
     return (
-        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-sm">
+        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/20 backdrop-blur-lg">
             <div className="container flex h-16 items-center">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
-                    <LovableIcon />
+                    <ComponentForgeAiIcon />
                     <span className="font-bold text-lg text-foreground">ComponentForge AI</span>
                 </Link>
                 <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
