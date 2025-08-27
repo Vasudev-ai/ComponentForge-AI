@@ -26,7 +26,7 @@ export default function Header() {
 
 
     return (
-        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-4 z-50 w-full">
+        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-5 z-50 w-full">
             <div className="container flex h-16 items-center justify-between border border-white/10 bg-black/20 backdrop-blur-lg rounded-[30px]">
                 <div className="flex items-center justify-start flex-1">
                     <Link href="/" className="mr-6 flex items-center space-x-2">
