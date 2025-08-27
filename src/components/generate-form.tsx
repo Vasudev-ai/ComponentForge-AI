@@ -70,7 +70,7 @@ export default function GenerateForm() {
           placeholder="e.g., a responsive login form with social media buttons"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          className="min-h-[120px] text-base bg-background/50 pr-28"
+          className="min-h-[140px] text-base bg-black/30 pr-28 border-white/20 focus-visible:ring-primary/50"
           required
         />
         <Button 
@@ -87,7 +87,7 @@ export default function GenerateForm() {
       </div>
       <div className="flex flex-col sm:flex-row gap-4">
         <Select value={techStack} onValueChange={setTechStack}>
-          <SelectTrigger className="w-full sm:w-[180px] bg-background/50">
+          <SelectTrigger className="w-full sm:w-[180px] bg-black/30 border-white/20">
             <SelectValue placeholder="Tech Stack" />
           </SelectTrigger>
           <SelectContent>

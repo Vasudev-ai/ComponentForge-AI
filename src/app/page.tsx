@@ -13,7 +13,7 @@ export default function Home() {
           Create stunning UI components for your apps and websites just by describing them. Powered by generative AI.
         </p>
 
-        <div className="w-full max-w-2xl bg-card/50 backdrop-blur-sm rounded-2xl p-6 shadow-xl border animate-fade-in-up [animation-delay:0.6s]">
+        <div className="w-full max-w-3xl bg-black/20 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/10 animate-fade-in-up [animation-delay:0.6s]">
           <GenerateForm />
         </div>
         
