@@ -1,40 +1,50 @@
-import GenerateForm from '@/components/generate-form';
-import ComponentCard from '@/components/component-card';
+
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import { communityComponents } from '@/lib/mock-data';
+import { Input } from '@/components/ui/input';
+import { ArrowUp, Plus, Paperclip, Globe, Database } from 'lucide-react';
+import LovableIcon from '@/components/lovable-icon';
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4 py-12 md:py-20">
-      <section className="text-center flex flex-col items-center mb-20 md:mb-28">
-        <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 tracking-tighter bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
-          Craft UI Components with AI
+    <div className="relative min-h-[calc(100vh-64px)] w-full overflow-hidden">
+      <div className="absolute inset-0 bg-[#0c0a24] grainy-gradient"></div>
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-128px)] text-center px-4">
+        <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 flex items-center gap-3">
+          Build something <LovableIcon /> Lovable
         </h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8">
-          Describe your desired component in plain English, and let our AI bring it to life. Go from idea to interactive code in seconds.
+        <p className="text-lg md:text-xl text-gray-300 max-w-2xl mb-12">
+          Create apps and websites by chatting with AI
         </p>
-        <div className="w-full max-w-3xl">
-          <GenerateForm />
-        </div>
-      </section>
 
-      <section>
-        <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-bold font-headline">From the Community</h2>
-          <Button variant="ghost" asChild>
-            <Link href="/community">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
+        <div className="w-full max-w-3xl bg-[#1d1d2b]/80 backdrop-blur-sm rounded-2xl p-4 shadow-2xl">
+          <div className="relative">
+            <Input 
+              placeholder="Ask Lovable to create a web"
+              className="w-full bg-transparent border-0 text-white placeholder:text-gray-400 text-lg !ring-0 !outline-none pl-2 pr-12 h-12"
+            />
+            <Button size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full w-9 h-9 bg-gray-600 hover:bg-gray-500">
+              <ArrowUp className="h-5 w-5" />
+            </Button>
+          </div>
+          <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-700/60">
+            <Button variant="ghost" className="text-gray-300 hover:bg-gray-700/50 hover:text-white">
+              <Plus className="h-4 w-4 mr-2"/>
+            </Button>
+            <Button variant="ghost" className="text-gray-300 hover:bg-gray-700/50 hover:text-white">
+              <Paperclip className="h-4 w-4 mr-2" />
+              Attach
+            </Button>
+            <Button variant="ghost" className="text-gray-300 hover:bg-gray-700/50 hover:text-white">
+              <Globe className="h-4 w-4 mr-2" />
+              Public
+            </Button>
+            <Button variant="ghost" className="text-gray-300 hover:bg-gray-700/50 hover:text-white">
+              <Database className="h-4 w-4 mr-2" />
+              Supabase
+            </Button>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {communityComponents.slice(0, 3).map((component) => (
-            <ComponentCard key={component.id} component={component} />
-          ))}
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

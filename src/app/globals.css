@@ -4,65 +4,65 @@
 
 @layer base {
   :root {
-    --background: 255 56% 92%; /* Light Lavender */
-    --foreground: 260 20% 10%; /* Dark Purple-Slate */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 255 56% 98%;
-    --card-foreground: 260 20% 10%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 255 56% 98%;
-    --popover-foreground: 260 20% 10%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 277 69% 60%; /* Saturated Purple */
-    --primary-foreground: 255 56% 98%;
+    --primary: 262.1 83.3% 57.8%; /* Lovable Purple */
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 255 50% 88%;
-    --secondary-foreground: 260 20% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 255 50% 88%;
-    --muted-foreground: 260 20% 30%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 337 69% 60%; /* Soft Pink */
-    --accent-foreground: 255 56% 98%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 255 50% 85%;
-    --input: 255 50% 88%;
-    --ring: 277 69% 60%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262.1 83.3% 57.8%;
 
     --radius: 0.5rem;
   }
  
   .dark {
-    --background: 260 20% 6%;
-    --foreground: 255 56% 92%;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 260 20% 8%;
-    --card-foreground: 255 56% 92%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 260 20% 6%;
-    --popover-foreground: 255 56% 92%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 277 69% 60%;
-    --primary-foreground: 255 56% 98%;
+    --primary: 262.1 83.3% 57.8%; /* Lovable Purple */
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 260 20% 12%;
-    --secondary-foreground: 255 56% 92%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 260 20% 12%;
-    --muted-foreground: 255 56% 75%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 337 69% 60%;
-    --accent-foreground: 255 56% 98%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 260 20% 15%;
-    --input: 260 20% 15%;
-    --ring: 277 69% 60%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262.1 83.3% 57.8%;
   }
 }
 
@@ -72,5 +72,14 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .grainy-gradient {
+    background-image:
+      radial-gradient(circle at 100% 100%, #ff6b00 0, #ff004d 15%, transparent 30%),
+      radial-gradient(circle at 0% 0%, #2e3192 0, #1bffff 20%, transparent 40%),
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" opacity="0.1"/></svg>');
   }
 }
