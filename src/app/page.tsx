@@ -6,6 +6,7 @@ import ComponentCard from '@/components/component-card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import FeaturesGrid from '@/components/features-grid';
 
 export default function Home() {
   return (
@@ -24,6 +25,9 @@ export default function Home() {
         </div>
         
       </div>
+
+      <FeaturesGrid />
+
       <div className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="sm:text-center">
