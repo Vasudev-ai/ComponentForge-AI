@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import Header from '@/components/header';
 
 export const metadata: Metadata = {
-  title: 'Lovable AI',
+  title: 'ComponentForge AI',
   description: 'Create apps and websites by chatting with AI',
 };
 

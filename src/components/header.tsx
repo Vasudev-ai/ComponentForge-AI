@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Gift, Bell } from 'lucide-react';
+import { Gift, Bell, PlusCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import {
@@ -17,59 +17,49 @@ import LovableIcon from './lovable-icon';
 export default function Header() {
     const { user, loading } = useAuth();
     // Mocking user for display
-    const displayUser = {
+    const displayUser = user || {
         uid: '12345',
         email: 'sg.surya@example.com',
-        displayName: 'sg surya\'s',
+        displayName: 'sg surya',
         photoURL: ''
     };
 
 
     return (
-        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-0 z-50 w-full border-b border-white/10 bg-transparent backdrop-blur-sm">
+        <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-sm">
             <div className="container flex h-16 items-center">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                     <LovableIcon />
-                    <span className="font-bold text-lg text-white">Lovable</span>
+                    <span className="font-bold text-lg text-foreground">ComponentForge AI</span>
                 </Link>
                 <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <Link href="#" className="transition-colors text-gray-300 hover:text-white">
+                    <Link href="/community" className="transition-colors text-muted-foreground hover:text-foreground">
                         Community
                     </Link>
-                    <Link href="#" className="transition-colors text-gray-300 hover:text-white">
+                    <Link href="#" className="transition-colors text-muted-foreground hover:text-foreground">
                         Pricing
                     </Link>
-                    <Link href="#" className="transition-colors text-gray-300 hover:text-white">
+                    <Link href="#" className="transition-colors text-muted-foreground hover:text-foreground">
                         Enterprise
                     </Link>
-                    <Link href="#" className="transition-colors text-gray-300 hover:text-white">
-                        Learn
-                    </Link>
-                    <Link href="#" className="transition-colors text-gray-300 hover:text-white">
-                        Launched
-                    </Link>
                 </nav>
-                <div className="flex flex-1 items-center justify-end space-x-4">
+                <div className="flex flex-1 items-center justify-end space-x-2">
                      {loading ? (
-                        <div className="h-8 w-48 bg-white/10 animate-pulse rounded-md" />
-                    ) : (
+                        <div className="h-9 w-48 bg-muted animate-pulse rounded-md" />
+                    ) : user ? (
                         <>
-                            <Button variant="ghost" size="icon" className="text-gray-300 hover:text-white hover:bg-white/10">
-                                <Gift className="h-5 w-5" />
-                            </Button>
-                            <Button variant="ghost" size="icon" className="text-gray-300 hover:text-white hover:bg-white/10 relative">
+                            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground hover:bg-muted">
                                 <Bell className="h-5 w-5" />
-                                <span className="absolute top-1 right-1.5 h-2 w-2 rounded-full bg-red-500"></span>
                             </Button>
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" className="relative h-8 rounded-full px-2 text-white hover:bg-white/10">
-                                        <div className="flex items-center gap-2">
-                                            <Avatar className="h-7 w-7 bg-purple-500">
-                                                <AvatarFallback className="bg-purple-600 text-sm">S</AvatarFallback>
-                                            </Avatar>
-                                            <span className="text-sm">{displayUser.displayName}</span>
-                                        </div>
+                                    <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+                                      <Avatar className="h-8 w-8 bg-primary/10">
+                                          <AvatarImage src={displayUser.photoURL || ''} alt={displayUser.displayName || 'User'} />
+                                          <AvatarFallback className="bg-primary/20 text-primary font-semibold">
+                                              {displayUser.displayName?.charAt(0).toUpperCase()}
+                                          </AvatarFallback>
+                                      </Avatar>
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent className="w-56" align="end" forceMount>
@@ -89,6 +79,15 @@ export default function Header() {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         </>
+                    ) : (
+                       <div className="flex items-center gap-2">
+                            <Button variant="ghost" asChild>
+                                <Link href="/login">Log In</Link>
+                            </Button>
+                            <Button asChild>
+                                <Link href="/signup">Sign Up <PlusCircle className="ml-2" /></Link>
+                            </Button>
+                       </div>
                     )}
                 </div>
             </div>
