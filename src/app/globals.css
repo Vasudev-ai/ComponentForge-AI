@@ -81,5 +81,6 @@
       radial-gradient(circle at 100% 100%, #ff6b00 0, #ff004d 15%, transparent 30%),
       radial-gradient(circle at 0% 0%, #2e3192 0, #1bffff 20%, transparent 40%),
       url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23f)" opacity="0.1"/></svg>');
+    background-attachment: fixed;
   }
 }
