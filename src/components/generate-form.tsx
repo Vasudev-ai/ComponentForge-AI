@@ -70,16 +70,17 @@ export default function GenerateForm() {
           placeholder="e.g., a responsive login form with social media buttons"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          className="min-h-[120px] text-base bg-background/50 pr-40"
+          className="min-h-[120px] text-base bg-background/50 pr-28"
           required
         />
         <Button 
           type="submit" 
-          className="absolute bottom-4 right-4 group transition-all duration-300 ease-in-out hover:w-40" 
+          className="absolute bottom-3 right-3" 
           disabled={isLoading}
+          size="sm"
         >
-          <Sparkles className="mr-0 h-5 w-5 transition-all duration-300 ease-in-out group-hover:mr-2" />
-          <span className="hidden group-hover:inline">
+          <Sparkles className="mr-2 h-4 w-4" />
+          <span>
             {isLoading ? 'Generating...' : 'Generate'}
           </span>
         </Button>
