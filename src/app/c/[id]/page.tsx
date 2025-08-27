@@ -1,9 +1,11 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, use } from 'react';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import ChatInterface from '@/components/workspace/chat-interface';
 import EditorPreview from '@/components/workspace/editor-preview';
 import { useToast } from '@/hooks/use-toast';
+import { db } from '@/lib/firebase';
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
 export interface Message {
   role: 'user' | 'assistant';
@@ -18,7 +20,7 @@ interface ComponentData {
 }
 
 export default function WorkspacePage({ params }: { params: { id: string } }) {
-  const { id } = params;
+  const { id } = use(params);
   const { toast } = useToast();
   const [componentData, setComponentData] = useState<ComponentData | null>(null);
   const [code, setCode] = useState('');
@@ -26,33 +28,41 @@ export default function WorkspacePage({ params }: { params: { id: string } }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const dataString = localStorage.getItem(id);
-      if (dataString) {
-        const data = JSON.parse(dataString) as ComponentData;
-        setComponentData(data);
-        setCode(data.code);
-        setMessages(data.messages);
-      } else {
-         toast({ title: "Workspace not found", variant: "destructive" });
-      }
-    } catch (error) {
-      console.error("Failed to load workspace:", error);
-      toast({ title: "Error loading workspace", variant: "destructive" });
-    } finally {
-      setIsLoading(false);
-    }
+    if (!id) return;
+    const getComponent = async () => {
+        try {
+            const componentDoc = await getDoc(doc(db, "components", id));
+            if (componentDoc.exists()) {
+                const data = componentDoc.data() as ComponentData;
+                setComponentData(data);
+                setCode(data.code);
+                setMessages(data.messages);
+            } else {
+                toast({ title: "Workspace not found", variant: "destructive" });
+            }
+        } catch (error) {
+            console.error("Failed to load workspace:", error);
+            toast({ title: "Error loading workspace", variant: "destructive" });
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    getComponent();
   }, [id, toast]);
 
-  const updateStateAndStorage = (updates: Partial<ComponentData>) => {
-    const newData = { ...componentData, ...updates } as ComponentData;
-    setComponentData(newData);
-    localStorage.setItem(id, JSON.stringify(newData));
+  const updateFirestore = async (updates: Partial<ComponentData>) => {
+    const componentRef = doc(db, "components", id);
+    try {
+        await updateDoc(componentRef, updates);
+    } catch (error) {
+        console.error("Failed to save changes:", error);
+        toast({ title: "Error saving changes", variant: "destructive" });
+    }
   };
   
   const handleCodeUpdate = (newCode: string) => {
     setCode(newCode);
-    updateStateAndStorage({ code: newCode });
+    updateFirestore({ code: newCode });
   };
   
   const handleNewMessage = (newMessage: Message, newCode?: string) => {
@@ -64,8 +74,7 @@ export default function WorkspacePage({ params }: { params: { id: string } }) {
       setCode(newCode);
       updates.code = newCode;
     }
-
-    updateStateAndStorage(updates);
+    updateFirestore(updates);
   };
 
   if (isLoading) {

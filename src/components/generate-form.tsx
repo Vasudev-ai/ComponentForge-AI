@@ -6,16 +6,29 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/use-auth';
+import { generateComponent } from '@/ai/flows/generate-component';
+import { addDoc, collection } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 export default function GenerateForm() {
   const router = useRouter();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [prompt, setPrompt] = useState('');
   const [techStack, setTechStack] = useState('HTML/CSS');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) {
+        toast({
+            title: "Not logged in",
+            description: "Please log in to generate components.",
+            variant: "destructive",
+        });
+        return router.push('/login');
+    }
     if (!prompt.trim()) {
       toast({
         title: "Prompt is empty",
@@ -26,41 +39,35 @@ export default function GenerateForm() {
     }
     setIsLoading(true);
 
-    // This is a mock action for demonstration.
-    // In a real app, this would call the AI generation server action.
-    setTimeout(() => {
-        try {
-            const newComponentId = `comp-${Date.now()}`;
-            const initialCode = `<!-- 
-  Component: ${prompt}
-  Tech Stack: ${techStack}
--->
-<div class="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 p-8 rounded-lg">
-  <div class="text-center">
-    <h1 class="text-2xl font-bold font-headline mb-2">Hello, World!</h1>
-    <p class="text-gray-600 dark:text-gray-300">This is your generated component.</p>
-    <p class="text-sm text-gray-500 mt-4">Your prompt was: "${prompt}"</p>
-  </div>
-</div>
-`;
-            
-            localStorage.setItem(newComponentId, JSON.stringify({
-                prompt,
-                techStack,
-                code: initialCode,
-                messages: [{ role: 'user', content: prompt }]
-            }));
-            router.push(`/c/${newComponentId}`);
-        } catch (error) {
-            console.error("Failed to generate component:", error);
-            toast({
-                title: "Generation Failed",
-                description: "Something went wrong. Please try again.",
-                variant: "destructive",
-            });
-            setIsLoading(false);
-        }
-    }, 1000);
+    try {
+        const result = await generateComponent({ prompt, techStack });
+        
+        const newComponent = {
+            prompt,
+            techStack,
+            code: result.code,
+            messages: [{ role: 'user', content: prompt }],
+            creatorId: user.uid,
+            creatorName: user.displayName || 'Anonymous',
+            creatorAvatar: user.photoURL || '',
+            createdAt: new Date().toISOString(),
+            likes: 0,
+            remixes: 0,
+        };
+
+        const docRef = await addDoc(collection(db, "components"), newComponent);
+        router.push(`/c/${docRef.id}`);
+
+    } catch (error) {
+        console.error("Failed to generate component:", error);
+        toast({
+            title: "Generation Failed",
+            description: "Something went wrong. Please try again.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   return (

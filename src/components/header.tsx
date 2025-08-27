@@ -13,17 +13,18 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 import ComponentForgeAiIcon from './lovable-icon';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
     const { user, loading } = useAuth();
-    // Mocking user for display
-    const displayUser = user || {
-        uid: '12345',
-        email: 'sg.surya@example.com',
-        displayName: 'sg surya',
-        photoURL: ''
-    };
+    const router = useRouter();
 
+    const handleLogout = async () => {
+        await signOut(auth);
+        router.push('/login');
+    };
 
     return (
         <header style={{ '--header-height': '64px' } as React.CSSProperties} className="sticky top-5 z-50 w-full">
@@ -59,9 +60,9 @@ export default function Header() {
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" className="relative h-9 w-9 rounded-full">
                                       <Avatar className="h-8 w-8 bg-primary/10">
-                                          <AvatarImage src={displayUser.photoURL || ''} alt={displayUser.displayName || 'User'} />
+                                          <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
                                           <AvatarFallback className="bg-primary/20 text-primary font-semibold">
-                                              {displayUser.displayName?.charAt(0).toUpperCase()}
+                                              {user.displayName?.charAt(0).toUpperCase()}
                                           </AvatarFallback>
                                       </Avatar>
                                     </Button>
@@ -69,9 +70,9 @@ export default function Header() {
                                 <DropdownMenuContent className="w-56" align="end" forceMount>
                                     <DropdownMenuLabel className="font-normal">
                                         <div className="flex flex-col space-y-1">
-                                            <p className="text-sm font-medium leading-none">{displayUser.displayName}</p>
+                                            <p className="text-sm font-medium leading-none">{user.displayName}</p>
                                             <p className="text-xs leading-none text-muted-foreground">
-                                                {displayUser.email}
+                                                {user.email}
                                             </p>
                                         </div>
                                     </DropdownMenuLabel>
@@ -79,7 +80,7 @@ export default function Header() {
                                     <DropdownMenuItem>Profile</DropdownMenuItem>
                                     <DropdownMenuItem>My Components</DropdownMenuItem>
                                     <DropdownMenuSeparator />
-                                    <DropdownMenuItem>Log out</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         </>
